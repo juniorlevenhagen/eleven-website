@@ -10,7 +10,7 @@ export const poppins = Poppins({
 export const Services = () => {
   return (
     <section 
-      className="relative py-24 px-8 bg-slate-50/50 overflow-hidden" 
+      className="relative py-24 px-8 overflow-hidden" 
       aria-labelledby="services-heading"
     >
       {/* Decorative Grid & Glow Elements */}

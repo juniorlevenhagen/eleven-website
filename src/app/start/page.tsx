@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Header } from "@/components/Header";
 import { Target, Settings, Rocket } from "lucide-react";
+import { PageShell } from "@/components/Layout/PageShell";
+import { Accent } from "@/components/Layout/PageHero";
 import {
   StepIndicator,
   OptionCard,
@@ -25,6 +26,7 @@ export default function StartPage() {
     extras: [],
   });
   const [showContactForm, setShowContactForm] = useState(false);
+  const [stepError, setStepError] = useState("");
 
   const siteTypes = {
     institucional: "Site Institucional",
@@ -64,6 +66,7 @@ export default function StartPage() {
   ];
 
   const selectSiteType = (type: string) => {
+    setStepError("");
     setSelectedOptions((prev) => ({ ...prev, siteType: type }));
   };
 
@@ -80,7 +83,7 @@ export default function StartPage() {
 
   const nextStep = () => {
     if (currentStep === 1 && !selectedOptions.siteType) {
-      alert("Por favor, selecione o tipo de site primeiro.");
+      setStepError("Selecione o tipo de projeto para continuar.");
       return;
     }
     if (currentStep < 3) {
@@ -98,71 +101,103 @@ export default function StartPage() {
 
   const finishConfiguration = () => {
     setShowContactForm(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const STEP_CONTENT = {
+    1: {
+      icon: Target,
+      title: "Que tipo de projeto você precisa?",
+      subtitle: "Escolha a opção que melhor descreve seu projeto principal",
+    },
+    2: {
+      icon: Settings,
+      title: "Quais funcionalidades você precisa?",
+      subtitle: "Marque todas as opções que se aplicam ao seu projeto",
+    },
+    3: {
+      icon: Rocket,
+      title: "Recursos extras e integrações",
+      subtitle: "Funcionalidades avançadas para potencializar seu projeto",
+    },
+  } as const;
+  const step = STEP_CONTENT[currentStep as 1 | 2 | 3];
+
   return (
-    <>
-      <Header />
-      <main className="min-h-screen bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white pt-16">
-        <div className="max-w-5xl mx-auto px-4 py-8">
+    <PageShell hideFooterCta>
+      <section className="bg-noise relative overflow-hidden px-5 pb-24 pt-36 sm:px-8 sm:pt-44">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,#000_20%,transparent_75%)]" />
+          <div className="animate-orb absolute -left-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-[#c6ff3d]/[0.08] blur-[120px]" />
+        </div>
+
+        <div className="relative mx-auto max-w-5xl">
           {!showContactForm ? (
             <>
-              <div className="text-center mb-12">
-                <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
-                  Configure seu projeto ideal
-                </h1>
-                <p className="text-slate-300 max-w-2xl mx-auto">
-                  Selecione as funcionalidades que você precisa e vamos criar um
-                  orçamento personalizado para você
+              <header className="mb-14">
+                <p className="animate-rise mb-6 text-sm font-medium uppercase tracking-[0.2em] text-[#c6ff3d]">
+                  Orçamento em 3 passos
                 </p>
-              </div>
+                <h1
+                  className="animate-rise max-w-3xl text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.045em]"
+                  style={{ animationDelay: "80ms" }}
+                >
+                  Configure seu projeto <Accent>ideal.</Accent>
+                </h1>
+                <p
+                  className="animate-rise mt-6 max-w-xl text-lg text-white/55"
+                  style={{ animationDelay: "160ms" }}
+                >
+                  Selecione as funcionalidades que você precisa e vamos criar um
+                  orçamento personalizado para você.
+                </p>
+              </header>
 
               <StepIndicator currentStep={currentStep} steps={steps} />
 
-              {/* Progress Bar */}
-              <div className="w-full h-1 bg-white/10 rounded-full mb-8">
-                <div
-                  className="h-full bg-gradient-to-r from-blue-600 to-blue-500 rounded-full transition-all duration-300"
-                  style={{ width: `${(currentStep / 3) * 100}%` }}
-                />
-              </div>
+              <div
+                key={currentStep}
+                className="animate-rise rounded-3xl border border-white/[0.08] bg-white/[0.025] p-6 sm:p-10"
+              >
+                <div className="mb-8 flex items-start gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-[#c6ff3d]/10 text-[#c6ff3d]"
+                  >
+                    <step.icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
+                      {step.title}
+                    </h2>
+                    <p className="mt-1 text-white/50">{step.subtitle}</p>
+                  </div>
+                </div>
 
-              {/* Step 1: Site Type */}
-              {currentStep === 1 && (
-                <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-8">
-                  <h2 className="text-xl sm:text-2xl font-bold mb-2 flex flex-col items-center gap-3">
-                    <Target className="w-12 h-12 sm:w-16 sm:h-16 text-blue-600" />
-                    Que tipo de site você precisa?
-                  </h2>
-                  <p className="text-slate-300 mb-6 text-center">
-                    Escolha a opção que melhor descreve seu projeto principal
-                  </p>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {currentStep === 1 && (
+                  <div
+                    role="radiogroup"
+                    aria-label="Tipo de projeto"
+                    className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                  >
                     {Object.entries(siteTypes).map(([key, label]) => (
                       <OptionCard
                         key={key}
+                        mode="radio"
                         label={label}
                         isSelected={selectedOptions.siteType === key}
                         onClick={() => selectSiteType(key)}
                       />
                     ))}
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Step 2: Features */}
-              {currentStep === 2 && (
-                <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-8">
-                  <h2 className="text-xl sm:text-2xl font-bold mb-2 flex flex-col items-center gap-3">
-                    <Settings className="w-12 h-12 sm:w-16 sm:h-16 text-blue-600" />
-                    Quais funcionalidades você precisa?
-                  </h2>
-                  <p className="text-slate-300 mb-6 text-center">
-                    Marque todas as opções que se aplicam ao seu projeto
-                  </p>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {currentStep === 2 && (
+                  <div
+                    role="group"
+                    aria-label="Funcionalidades"
+                    className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                  >
                     {Object.entries(features).map(([key, label]) => (
                       <OptionCard
                         key={key}
@@ -172,39 +207,41 @@ export default function StartPage() {
                       />
                     ))}
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Step 3: Extras */}
-              {currentStep === 3 && (
-                <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-8">
-                  <h2 className="text-xl sm:text-2xl font-bold mb-2 flex flex-col items-center gap-3">
-                    <Rocket className="w-12 h-12 sm:w-16 sm:h-16 text-blue-600" />
-                    Recursos extras e integrações
-                  </h2>
-                  <p className="text-slate-300 mb-6 text-center">
-                    Funcionalidades avançadas para potencializar seu site
-                  </p>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {Object.entries(extras).map(([key, label]) => (
-                      <OptionCard
-                        key={key}
-                        label={label}
-                        isSelected={selectedOptions.extras.includes(key)}
-                        onClick={() => toggleOption(key, "extras")}
+                {currentStep === 3 && (
+                  <>
+                    <div
+                      role="group"
+                      aria-label="Recursos extras"
+                      className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                    >
+                      {Object.entries(extras).map(([key, label]) => (
+                        <OptionCard
+                          key={key}
+                          label={label}
+                          isSelected={selectedOptions.extras.includes(key)}
+                          onClick={() => toggleOption(key, "extras")}
+                        />
+                      ))}
+                    </div>
+                    <div className="mt-8">
+                      <SummaryBox
+                        selectedOptions={selectedOptions}
+                        siteTypes={siteTypes}
+                        features={features}
+                        extras={extras}
                       />
-                    ))}
-                  </div>
+                    </div>
+                  </>
+                )}
 
-                  <SummaryBox
-                    selectedOptions={selectedOptions}
-                    siteTypes={siteTypes}
-                    features={features}
-                    extras={extras}
-                  />
-                </div>
-              )}
+                {stepError && (
+                  <p role="alert" className="mt-6 text-sm text-red-300">
+                    {stepError}
+                  </p>
+                )}
+              </div>
 
               <NavigationButtons
                 currentStep={currentStep}
@@ -213,15 +250,32 @@ export default function StartPage() {
               />
             </>
           ) : (
-            <ContactForm
-              selectedOptions={selectedOptions}
-              siteTypes={siteTypes}
-              features={features}
-              extras={extras}
-            />
+            <>
+              <header className="mb-12">
+                <p className="animate-rise mb-6 text-sm font-medium uppercase tracking-[0.2em] text-[#c6ff3d]">
+                  Último passo
+                </p>
+                <h1 className="animate-rise max-w-3xl text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+                  Quase <Accent>lá.</Accent>
+                </h1>
+              </header>
+              <ContactForm
+                selectedOptions={selectedOptions}
+                siteTypes={siteTypes}
+                features={features}
+                extras={extras}
+              />
+              <button
+                type="button"
+                onClick={() => setShowContactForm(false)}
+                className="mt-6 text-sm text-white/50 underline-offset-4 hover:text-white hover:underline"
+              >
+                ← Editar escolhas
+              </button>
+            </>
           )}
         </div>
-      </main>
-    </>
+      </section>
+    </PageShell>
   );
 }

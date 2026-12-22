@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eleven — Soluções Digitais
 
-## Getting Started
+Site institucional da Eleven ([elevenweb.dev](https://elevenweb.dev)), feito com Next.js 15, React 19 e Tailwind CSS 4.
 
-First, run the development server:
+## Rodando localmente
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun dev        # http://localhost:3000
+bun run build  # build de produção (inclui lint e checagem de tipos)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O blog e os formulários usam o Airtable. Crie um `.env.local` com:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+AIRTABLE_API_KEY=...
+AIRTABLE_BASE_ID=...
+AIRTABLE_BLOG=...        # tabela dos posts
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estrutura
 
-## Learn More
+| Pasta | O que tem |
+| --- | --- |
+| `src/app/` | Páginas (home, serviços, sobre, blog, contato, start, FAQ, processo, legais) e rotas de API |
+| `src/components/Layout/` | `PageShell` (estrutura padrão de toda página), `PageHero` (cabeçalho das páginas internas) e `ui.ts` (classes de botão, card e input) |
+| `src/components/Effects/` | Efeitos visuais: spotlight nos cards, contador animado, marquee, barra de progresso |
+| `src/constants/contact.ts` | E-mail, WhatsApp e cidade — altere aqui e o site inteiro atualiza |
+| `src/constants/paths.ts` | Caminhos do logo |
+| `public/images/logos/` | Logo oficial em SVG (`eleven-logo-white.svg`, `eleven-logo-dark.svg`, `eleven-symbol.svg`) |
 
-To learn more about Next.js, take a look at the following resources:
+## Padrões visuais
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Fundo `#08080a`, seções claras em `#f4f4ef`, destaque verde-limão `#c6ff3d`.
+- Fontes: Geist (texto) e Instrument Serif itálico (palavras de destaque, via `<Accent>`).
+- Nova página: envolva em `<PageShell>`, abra com `<PageHero>` e use as classes de `ui.ts`.
+- Animação de entrada ao rolar: adicione a classe `reveal` (CSS puro, respeita "reduzir movimento").
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Painel do blog
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`/admin` só abre em `localhost` — usado para criar posts no Airtable.

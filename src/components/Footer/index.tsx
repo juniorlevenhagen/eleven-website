@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { ASSETS } from '@/constants/paths';
+import { CONTACT, whatsappLink } from '@/constants/contact';
 
 const siteMap = {
-  'Navegação Principal': [
+  Navegação: [
     { name: 'Home', href: '/' },
     { name: 'Serviços', href: '/services' },
     { name: 'Sobre', href: '/about' },
@@ -24,71 +26,131 @@ const siteMap = {
   ],
 };
 
-export const Footer = () => {
+export const Footer = ({ hideCta = false }: { hideCta?: boolean }) => {
   return (
-    <footer className="bg-gray-900 text-gray-300" role="contentinfo">
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-          {/* Logo e Descrição */}
-          <div className="lg:col-span-2">
+    <footer
+      className={`bg-noise relative overflow-hidden bg-[#08080a] px-5 text-white sm:px-8 ${
+        hideCta ? 'border-t border-white/10 pt-16' : 'pt-28 sm:pt-36'
+      }`}
+      role="contentinfo"
+    >
+      <div
+        aria-hidden="true"
+        className="animate-orb pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-[#c6ff3d]/[0.08] blur-[120px]"
+      />
+
+      <div className="relative mx-auto max-w-6xl">
+        {/* CTA */}
+        {!hideCta && (
+        <div className="reveal mb-28 text-center sm:mb-36">
+          <p className="mb-6 text-sm font-medium uppercase tracking-[0.2em] text-white/40">
+            Próximo passo
+          </p>
+          <h2 className="mx-auto max-w-4xl text-[clamp(2.75rem,7.5vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+            Vamos construir o seu{' '}
+            <span className="font-display text-shimmer italic">2027?</span>
+          </h2>
+          <div className="mt-12 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/start"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#c6ff3d] px-8 py-4 text-lg font-semibold text-black transition-all duration-300 hover:shadow-[0_0_50px_6px_rgba(198,255,61,0.35)]"
+            >
+              Começar projeto
+              <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-8 py-4 text-lg font-semibold text-white/80 transition-colors hover:border-white/40 hover:text-white"
+            >
+              Falar no WhatsApp
+              <span className="sr-only">(abre em nova aba)</span>
+            </a>
+          </div>
+        </div>
+        )}
+
+        {/* links */}
+        <div className="grid grid-cols-2 gap-10 border-t border-white/10 py-14 md:grid-cols-5">
+          <div className="col-span-2">
             <Link
               href="/"
-              className="inline-block mb-4 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 rounded-md"
+              className="mb-5 inline-block rounded-md"
               aria-label="Eleven — Soluções Digitais - Página inicial"
             >
               <Image
                 src={ASSETS.LOGOS.LIGHT}
                 alt="Eleven — Soluções Digitais"
-                width={120}
-                height={30}
-                className="h-8 w-auto"
+                width={420}
+                height={96}
+                className="h-10 w-auto"
               />
             </Link>
-            <p className="text-sm mb-2">
-              Desenvolvimento web profissional com foco em resultados.
+            <p className="max-w-xs text-sm leading-relaxed text-white/45">
+              Desenvolvimento web profissional com foco em resultados.{' '}
+              {CONTACT.CITY} — atendendo todo o Brasil.
             </p>
-            <p className="text-sm mb-4">
-              Transformamos sua visão em realidade digital.
-            </p>
+            <div className="mt-6 flex flex-col gap-2 text-sm">
+              <a
+                href={`mailto:${CONTACT.EMAIL}`}
+                className="text-white/65 transition-colors hover:text-[#c6ff3d]"
+              >
+                {CONTACT.EMAIL}
+              </a>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/65 transition-colors hover:text-[#c6ff3d]"
+              >
+                WhatsApp {CONTACT.PHONE_DISPLAY}
+              </a>
+            </div>
           </div>
 
-          {/* Mapa do Site */}
-          {Object.entries(siteMap).map(([category, links]) => (
-            <nav
-              key={category}
-              aria-labelledby={`footer-${category
-                .toLowerCase()
-                .replace(/\s+/g, '-')}`}
-            >
-              <h3
-                id={`footer-${category.toLowerCase().replace(/\s+/g, '-')}`}
-                className="text-white font-semibold mb-4"
-              >
-                {category}
-              </h3>
-              <ul className="space-y-2" role="list">
-                {links.map((link) => (
-                  <li key={link.name} role="listitem">
-                    <Link
-                      href={link.href}
-                      className="text-sm hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 rounded-md px-1 py-1"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+          {Object.entries(siteMap).map(([category, links]) => {
+            const id = `footer-${category.toLowerCase().replace(/\s+/g, '-')}`;
+            return (
+              <nav key={category} aria-labelledby={id}>
+                <h3
+                  id={id}
+                  className="mb-5 text-xs font-medium uppercase tracking-[0.18em] text-white/35"
+                >
+                  {category}
+                </h3>
+                <ul className="space-y-3">
+                  {links.map((link) => (
+                    <li key={link.name}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-white/65 transition-colors hover:text-[#c6ff3d]"
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            );
+          })}
         </div>
 
-        {/* Copyright */}
-        <div className="border-t border-gray-800 mt-8 pt-8 text-sm text-center">
+        <div className="flex flex-col justify-between gap-2 border-t border-white/10 py-8 text-xs text-white/35 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Eleven — Soluções Digitais. Todos os
-            direitos reservados.
+            © {new Date().getFullYear()} Eleven — Soluções Digitais. Todos os direitos
+            reservados.
           </p>
+          <p>Feito com Next.js, café e obsessão por detalhes.</p>
         </div>
+      </div>
+
+      {/* wordmark gigante */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative -mb-[0.22em] select-none text-center text-[clamp(6rem,26vw,22rem)] font-semibold leading-none tracking-[-0.07em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.16)]"
+      >
+        eleven
       </div>
     </footer>
   );

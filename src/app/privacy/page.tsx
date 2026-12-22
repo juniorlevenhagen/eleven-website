@@ -1,35 +1,34 @@
 import { Metadata } from 'next';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { WhatsAppButton } from '@/components/WhatsAppButton';
+import { PageShell } from '@/components/Layout/PageShell';
+import { PageHero, Accent } from '@/components/Layout/PageHero';
+import { CONTACT } from '@/constants/contact';
 
 export const metadata: Metadata = {
   title: 'Política de Privacidade | Eleven — Soluções Digitais',
   description:
     'Política de privacidade e proteção de dados da Eleven — Soluções Digitais. Saiba como protegemos suas informações.',
+  alternates: { canonical: '/privacy' },
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <>
-      <Header />
-      <main className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-200">
-        <div className="max-w-4xl mx-auto px-4 py-16">
-          <div className="text-center mb-16">
-            <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4 mt-16">
-              Política de Privacidade
-            </h1>
-            <p className="text-xl text-gray-600">
-              Última atualização: {new Date().toLocaleDateString('pt-BR')}
-            </p>
-          </div>
-
-          <div className="prose prose-lg max-w-none">
-            <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+    <PageShell>
+      <PageHero
+        eyebrow="Legal"
+        title={
+          <>
+            Política de <Accent>privacidade.</Accent>
+          </>
+        }
+        description={`Última atualização: ${new Date().toLocaleDateString('pt-BR')}`}
+      />
+      <section className="px-5 pb-24 sm:px-8 sm:pb-32">
+        <div className="legal-prose mx-auto max-w-3xl">
+            <section>
+              <h2>
                 1. Introdução
               </h2>
-              <p className="text-gray-600 mb-4">
+              <p>
                 A Eleven — Soluções Digitais (&ldquo;nós&rdquo;,
                 &ldquo;nosso&rdquo; ou &ldquo;nossa&rdquo;) está comprometida em
                 proteger sua privacidade. Esta Política de Privacidade explica
@@ -38,14 +37,14 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
 
-            <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <section>
+              <h2>
                 2. Informações que Coletamos
               </h2>
-              <p className="text-gray-600 mb-4">
+              <p>
                 Podemos coletar os seguintes tipos de informações:
               </p>
-              <ul className="list-disc pl-6 text-gray-600 mb-4">
+              <ul>
                 <li>Informações de contato (nome, email, telefone)</li>
                 <li>Informações do projeto</li>
                 <li>Dados de uso do site</li>
@@ -53,14 +52,14 @@ export default function PrivacyPolicyPage() {
               </ul>
             </section>
 
-            <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <section>
+              <h2>
                 3. Como Usamos suas Informações
               </h2>
-              <p className="text-gray-600 mb-4">
+              <p>
                 Utilizamos suas informações para:
               </p>
-              <ul className="list-disc pl-6 text-gray-600 mb-4">
+              <ul>
                 <li>Fornecer e manter nossos serviços</li>
                 <li>Comunicar-se sobre seu projeto</li>
                 <li>Melhorar nossos serviços</li>
@@ -68,15 +67,15 @@ export default function PrivacyPolicyPage() {
               </ul>
             </section>
 
-            <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <section>
+              <h2>
                 4. Proteção de Dados
               </h2>
-              <p className="text-gray-600 mb-4">
+              <p>
                 Implementamos medidas de segurança técnicas e organizacionais
                 para proteger suas informações, incluindo:
               </p>
-              <ul className="list-disc pl-6 text-gray-600 mb-4">
+              <ul>
                 <li>Criptografia de dados</li>
                 <li>Controles de acesso</li>
                 <li>Monitoramento de segurança</li>
@@ -84,12 +83,12 @@ export default function PrivacyPolicyPage() {
               </ul>
             </section>
 
-            <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <section>
+              <h2>
                 5. Seus Direitos
               </h2>
-              <p className="text-gray-600 mb-4">Você tem o direito de:</p>
-              <ul className="list-disc pl-6 text-gray-600 mb-4">
+              <p>Você tem o direito de:</p>
+              <ul>
                 <li>Acessar suas informações pessoais</li>
                 <li>Corrigir dados imprecisos</li>
                 <li>Solicitar a exclusão de dados</li>
@@ -97,23 +96,21 @@ export default function PrivacyPolicyPage() {
               </ul>
             </section>
 
-            <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <section>
+              <h2>
                 6. Contato
               </h2>
-              <p className="text-gray-600 mb-4">
+              <p>
                 Para questões sobre esta Política de Privacidade, entre em
                 contato conosco através de:
               </p>
-              <ul className="list-disc pl-6 text-gray-600 mb-4">
-                <li>Email: contato.elevenweb@gmail.com</li>
+              <ul>
+                <li>Email:{' '}
+                  <a href={`mailto:${CONTACT.EMAIL}`}>{CONTACT.EMAIL}</a></li>
               </ul>
             </section>
-          </div>
         </div>
-      </main>
-      <WhatsAppButton />
-      <Footer />
-    </>
+      </section>
+    </PageShell>
   );
 }

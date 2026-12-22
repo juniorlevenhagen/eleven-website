@@ -1,26 +1,6 @@
-import { MetadataRoute } from 'next';
- 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://elevenweb.dev';
-  
-  // Lista de todas as rotas comerciais que você definiu no seu robots
-  const routes = [
-    '',
-    '/services',
-    '/about',
-    '/portfolio',
-    '/process',
-    '/contact',
-    '/start',
-    '/faq',
-    '/terms',
-    '/privacy'
-  ];
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
 
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === '' || route === '/portfolio' ? 'weekly' : 'monthly', // Home e portfólio mudam mais vezes
-    priority: route === '' ? 1.0 : route === '/contact' || route === '/start' ? 0.9 : 0.7, // Prioridade de importância para o Google
-  }));
-}
+Sitemap: https://elevenweb.dev/sitemap.xml

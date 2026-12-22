@@ -1,357 +1,187 @@
-import { Poppins } from 'next/font/google';
 import Link from 'next/link';
-import {
-  Workflow,
-  Globe,
-  Smartphone,
-  TrendingUp,
-  ArrowRight,
-  Sparkles,
-} from 'lucide-react';
+import { Workflow, Globe, Smartphone, TrendingUp, ArrowUpRight } from 'lucide-react';
+import { SpotlightCard } from '@/components/Effects/SpotlightCard';
 
-export const poppins = Poppins({
-  weight: ['400', '600', '700'],
-  subsets: ['latin'],
-});
+const SERVICES = [
+  {
+    id: 'sites',
+    tag: 'Conversão',
+    title: 'Sites & Landing Pages',
+    description:
+      'Websites e landing pages ultra-velozes, com design memorável e pensados estrategicamente para converter o visitante em cliente.',
+    features: [
+      'Next.js e otimização Core Web Vitals',
+      'SEO de ponta para o Google',
+      'Design exclusivo e responsivo',
+      'Integração rápida de leads e analytics',
+    ],
+    icon: Globe,
+    accent: '#c6ff3d',
+    glow: 'rgba(198,255,61,0.16)',
+    span: 'lg:col-span-4 lg:row-span-2',
+    featured: true,
+  },
+  {
+    id: 'crm',
+    tag: 'Eficiência',
+    title: 'CRM & Automações',
+    description:
+      'Centralize seus clientes e elimine tarefas manuais. Integramos HubSpot, Salesforce ou criamos seu próprio CRM sob medida.',
+    features: ['Réguas de WhatsApp/E-mail', 'Dashboards em tempo real'],
+    icon: Workflow,
+    accent: '#ffb547',
+    glow: 'rgba(255,181,71,0.16)',
+    span: 'lg:col-span-2',
+  },
+  {
+    id: 'apps',
+    tag: 'Sistemas',
+    title: 'Apps & SaaS',
+    description:
+      'Softwares sob medida, plataformas SaaS, painéis internos e apps iOS e Android.',
+    features: ['APIs e pagamentos', 'Segurança de dados'],
+    icon: Smartphone,
+    accent: '#a78bfa',
+    glow: 'rgba(167,139,250,0.18)',
+    span: 'lg:col-span-2',
+  },
+  {
+    id: 'marketing',
+    tag: 'Aquisição',
+    title: 'Marketing & Growth',
+    description:
+      'Tráfego pago (Google/Meta Ads), SEO e funis de atração para trazer clientes qualificados — medidos por dados, não por achismo.',
+    features: ['Google & Meta Ads', 'Pixels e tags', 'Funis automatizados', 'Testes A/B'],
+    icon: TrendingUp,
+    accent: '#7cf5ff',
+    glow: 'rgba(124,245,255,0.15)',
+    span: 'lg:col-span-6',
+    wide: true,
+  },
+];
 
 export const Services = () => {
   return (
     <section
-      className="relative py-24 px-8 bg-white overflow-hidden"
+      id="servicos"
+      className="relative scroll-mt-24 bg-[#08080a] px-5 py-28 text-white sm:px-8 sm:py-36"
       aria-labelledby="services-heading"
     >
-      {/* Decorative Grid & Glow Elements */}
-      <div
-        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(99,102,241,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(99,102,241,0.04)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute top-0 left-1/4 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl animate-pulse pointer-events-none"
-        style={{ animationDuration: '10s' }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-400/10 rounded-full blur-3xl animate-pulse pointer-events-none"
-        style={{ animationDuration: '12s' }}
-        aria-hidden="true"
-      />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/50 text-blue-700 text-xs font-semibold mb-4 uppercase tracking-wider">
-            <Sparkles
-              className="w-3.5 h-3.5 text-blue-500 animate-spin"
-              style={{ animationDuration: '8s' }}
-            />
-            O que fazemos de melhor
+      <div className="mx-auto max-w-6xl">
+        <header className="reveal mb-16 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div>
+            <p className="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-[#c6ff3d]">
+              (01) — O que fazemos
+            </p>
+            <h2
+              id="services-heading"
+              className="text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1] tracking-[-0.04em]"
+            >
+              Tecnologia e marketing{' '}
+              <span className="font-display italic text-white/50">no mesmo time.</span>
+            </h2>
           </div>
-
-          <h2
-            id="services-heading"
-            className={`text-3.5xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight max-w-3xl mx-auto leading-tight mb-4 ${poppins.className}`}
-          >
-            Soluções completas em{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">
-              tecnologia e marketing
-            </span>{' '}
-            para escalar seu negócio
-          </h2>
-
-          <p className="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg">
-            Do desenvolvimento de softwares sob medida à atração de clientes
-            qualificados. Conectamos sua marca ao ecossistema digital ideal.
+          <p className="max-w-md text-lg leading-relaxed text-white/50 lg:justify-self-end">
+            Do software sob medida à atração de clientes qualificados. Conectamos
+            sua marca ao ecossistema digital ideal — sem precisar de cinco
+            fornecedores diferentes.
           </p>
-        </div>
+        </header>
 
-        <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-          role="list"
-        >
-          {/* Card 1: CRM & Automações */}
-          <article
-            className="group relative p-[1px] rounded-2xl transition-all duration-500 hover:shadow-2xl hover:shadow-amber-500/10 focus-within:ring-2 focus-within:ring-amber-500 focus-within:ring-offset-2 hover:-translate-y-2"
-            role="listitem"
-            tabIndex={0}
-          >
-            {/* Gradient border on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-200/60 to-slate-200/30 rounded-2xl group-hover:from-amber-500 group-hover:to-orange-500 transition-all duration-500" />
-
-            {/* Card Content */}
-            <div className="relative h-full bg-white p-6 sm:p-8 rounded-[15px] flex flex-col justify-between overflow-hidden">
-              {/* Blur Spot */}
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-amber-400/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              <div>
-                {/* Header Row */}
-                <div className="flex justify-between items-start mb-6">
-                  {/* Icon */}
-                  <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-amber-500/20 group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300">
-                    <Workflow className="w-5 h-5" />
-                  </div>
-                  {/* Badge */}
-                  <span className="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 bg-amber-50 text-amber-700 rounded-full border border-amber-200/40">
-                    Eficiência
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3
-                  className={`text-2xl font-bold text-slate-900 mb-3 ${poppins.className}`}
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+          {SERVICES.map((s) => (
+            <li key={s.id} className={`reveal ${s.span}`}>
+              <SpotlightCard glow={s.glow} className="h-full">
+                <article
+                  className={`flex h-full flex-col p-7 sm:p-9 ${
+                    s.wide ? 'lg:flex-row lg:items-center lg:gap-12' : ''
+                  }`}
                 >
-                  CRM & Automações
-                </h3>
+                  <div className={s.wide ? 'lg:flex-1' : 'flex-1'}>
+                    <div className="mb-8 flex items-center justify-between">
+                      <span
+                        className="flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-500 group-hover/spot:rotate-[-8deg] group-hover/spot:scale-110"
+                        style={{ background: `${s.accent}1a`, color: s.accent }}
+                        aria-hidden="true"
+                      >
+                        <s.icon className="h-5 w-5" />
+                      </span>
+                      <span className="rounded-full border border-white/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-white/50">
+                        {s.tag}
+                      </span>
+                    </div>
 
-                {/* Description */}
-                <p className="text-slate-600 text-base leading-relaxed mb-6">
-                  Centralize seus clientes e elimine tarefas manuais. Integramos
-                  plataformas líderes (HubSpot, Salesforce) ou criamos seu
-                  próprio CRM sob medida.
-                </p>
-
-                {/* Feature checklist */}
-                <ul className="space-y-2.5 mb-8">
-                  {[
-                    'Sincronização automática de leads',
-                    'Disparos e réguas de WhatsApp/E-mail',
-                    'Dashboards comerciais em tempo real',
-                    'Otimização de processos internos',
-                  ].map((feat, i) => (
-                    <li
-                      key={i}
-                      className="flex items-center gap-2 text-sm text-slate-500"
+                    <h3
+                      className={`mb-4 font-semibold tracking-[-0.03em] ${
+                        s.featured ? 'text-4xl sm:text-5xl' : 'text-2xl'
+                      }`}
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                      {feat}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Action / Link */}
-              <Link
-                href="/services#crm"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-amber-600 hover:text-amber-700 transition-colors group/link mt-auto"
-              >
-                Saber Mais
-                <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-          </article>
-
-          {/* Card 2: Sites & Landing Pages */}
-          <article
-            className="group relative p-[1px] rounded-2xl transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/10 focus-within:ring-2 focus-within:ring-blue-500 focus-within:ring-offset-2 hover:-translate-y-2"
-            role="listitem"
-            tabIndex={0}
-          >
-            {/* Gradient border on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-200/60 to-slate-200/30 rounded-2xl group-hover:from-blue-500 group-hover:to-indigo-500 transition-all duration-500" />
-
-            {/* Card Content */}
-            <div className="relative h-full bg-white p-6 sm:p-8 rounded-[15px] flex flex-col justify-between overflow-hidden">
-              {/* Blur Spot */}
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-blue-400/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              <div>
-                {/* Header Row */}
-                <div className="flex justify-between items-start mb-6">
-                  {/* Icon */}
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20 group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300">
-                    <Globe className="w-5 h-5" />
+                      {s.title}
+                    </h3>
+                    <p
+                      className={`leading-relaxed text-white/55 ${
+                        s.featured ? 'max-w-md text-lg' : 'text-[15px]'
+                      }`}
+                    >
+                      {s.description}
+                    </p>
                   </div>
-                  {/* Badge */}
-                  <span className="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full border border-blue-200/40">
-                    Conversão
-                  </span>
-                </div>
 
-                {/* Title */}
-                <h3
-                  className={`text-2xl font-bold text-slate-900 mb-3 ${poppins.className}`}
-                >
-                  Sites & Landing Pages
-                </h3>
-
-                {/* Description */}
-                <p className="text-slate-600 text-base leading-relaxed mb-6">
-                  Websites e landing pages ultra-velozes, com design memorável e
-                  pensados estrategicamente para converter o visitante em
-                  cliente.
-                </p>
-
-                {/* Feature checklist */}
-                <ul className="space-y-2.5 mb-8">
-                  {[
-                    'Next.js e otimização Core Web Vitals',
-                    'SEO de ponta para o Google',
-                    'Design exclusivo e responsivo',
-                    'Integração rápida de leads e analytics',
-                  ].map((feat, i) => (
-                    <li
-                      key={i}
-                      className="flex items-center gap-2 text-sm text-slate-500"
+                  {s.featured && (
+                    <div
+                      aria-hidden="true"
+                      className="relative my-10 hidden h-44 overflow-hidden rounded-2xl border border-white/10 bg-black/40 lg:block"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                      {feat}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                      {/* mini "browser" decorativo */}
+                      <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                        <span className="ml-3 h-4 w-40 rounded-full bg-white/5" />
+                      </div>
+                      <div className="grid grid-cols-3 gap-3 p-4">
+                        <div className="col-span-2 space-y-2">
+                          <div className="h-5 w-3/4 rounded bg-white/15" />
+                          <div className="h-3 w-full rounded bg-white/5" />
+                          <div className="h-3 w-5/6 rounded bg-white/5" />
+                          <div className="mt-4 h-8 w-28 rounded-full bg-[#c6ff3d]/80" />
+                        </div>
+                        <div className="flex flex-col items-center justify-center rounded-xl border border-white/10">
+                          <span className="text-3xl font-semibold text-[#c6ff3d]">98</span>
+                          <span className="text-[10px] uppercase tracking-wider text-white/40">
+                            Performance
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
-              {/* Action / Link */}
-              <Link
-                href="/services#sites"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors group/link mt-auto"
-              >
-                Saber Mais
-                <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-          </article>
-
-          {/* Card 3: Aplicativos Web & Mobile */}
-          <article
-            className="group relative p-[1px] rounded-2xl transition-all duration-500 hover:shadow-2xl hover:shadow-purple-500/10 focus-within:ring-2 focus-within:ring-purple-500 focus-within:ring-offset-2 hover:-translate-y-2"
-            role="listitem"
-            tabIndex={0}
-          >
-            {/* Gradient border on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-200/60 to-slate-200/30 rounded-2xl group-hover:from-purple-500 group-hover:to-violet-500 transition-all duration-500" />
-
-            {/* Card Content */}
-            <div className="relative h-full bg-white p-6 sm:p-8 rounded-[15px] flex flex-col justify-between overflow-hidden">
-              {/* Blur Spot */}
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-purple-400/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              <div>
-                {/* Header Row */}
-                <div className="flex justify-between items-start mb-6">
-                  {/* Icon */}
-                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-violet-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-purple-500/20 group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300">
-                    <Smartphone className="w-5 h-5" />
+                  <div className={s.wide ? 'mt-8 lg:mt-0 lg:w-[45%]' : 'mt-8'}>
+                    <ul className="mb-8 flex flex-wrap gap-2">
+                      {s.features.map((f) => (
+                        <li
+                          key={f}
+                          className="rounded-full bg-white/[0.05] px-3 py-1.5 text-xs text-white/60"
+                        >
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={`/services#${s.id}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors"
+                      style={{ color: s.accent }}
+                      aria-label={`Saber mais sobre ${s.title}`}
+                    >
+                      Saber mais
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover/spot:-translate-y-0.5 group-hover/spot:translate-x-0.5" />
+                    </Link>
                   </div>
-                  {/* Badge */}
-                  <span className="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 bg-purple-50 text-purple-700 rounded-full border border-purple-200/40">
-                    Sistemas
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3
-                  className={`text-2xl font-bold text-slate-900 mb-3 ${poppins.className}`}
-                >
-                  Apps & Sistemas SaaS
-                </h3>
-
-                {/* Description */}
-                <p className="text-slate-600 text-base leading-relaxed mb-6">
-                  Desenvolvimento de softwares sob medida, plataformas web
-                  robustas (SaaS), painéis internos e aplicativos móveis
-                  modernos (iOS e Android).
-                </p>
-
-                {/* Feature checklist */}
-                <ul className="space-y-2.5 mb-8">
-                  {[
-                    'Arquitetura moderna e escalável',
-                    'Integrações de APIs e pagamentos',
-                    'Painéis administrativos avançados',
-                    'Segurança e criptografia de dados',
-                  ].map((feat, i) => (
-                    <li
-                      key={i}
-                      className="flex items-center gap-2 text-sm text-slate-500"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
-                      {feat}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Action / Link */}
-              <Link
-                href="/services#apps"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-purple-600 hover:text-purple-700 transition-colors group/link mt-auto"
-              >
-                Saber Mais
-                <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-          </article>
-
-          {/* Card 4: Marketing Digital & Growth */}
-          <article
-            className="group relative p-[1px] rounded-2xl transition-all duration-500 hover:shadow-2xl hover:shadow-emerald-500/10 focus-within:ring-2 focus-within:ring-emerald-500 focus-within:ring-offset-2 hover:-translate-y-2"
-            role="listitem"
-            tabIndex={0}
-          >
-            {/* Gradient border on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-200/60 to-slate-200/30 rounded-2xl group-hover:from-emerald-500 group-hover:to-teal-500 transition-all duration-500" />
-
-            {/* Card Content */}
-            <div className="relative h-full bg-white p-6 sm:p-8 rounded-[15px] flex flex-col justify-between overflow-hidden">
-              {/* Blur Spot */}
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-emerald-400/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              <div>
-                {/* Header Row */}
-                <div className="flex justify-between items-start mb-6">
-                  {/* Icon */}
-                  <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300">
-                    <TrendingUp className="w-5 h-5" />
-                  </div>
-                  {/* Badge */}
-                  <span className="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200/40">
-                    Aquisição
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3
-                  className={`text-2xl font-bold text-slate-900 mb-3 ${poppins.className}`}
-                >
-                  Marketing & Growth
-                </h3>
-
-                {/* Description */}
-                <p className="text-slate-600 text-base leading-relaxed mb-6">
-                  Planejamento e execução de campanhas de tráfego pago
-                  (Google/Meta Ads), SEO e funis de atração para trazer clientes
-                  qualificados.
-                </p>
-
-                {/* Feature checklist */}
-                <ul className="space-y-2.5 mb-8">
-                  {[
-                    'Google Ads & Meta Ads de alta performance',
-                    'Instalação profissional de pixels e tags',
-                    'Inbound Marketing e automação de funis',
-                    'Análise de dados avançada e testes A/B',
-                  ].map((feat, i) => (
-                    <li
-                      key={i}
-                      className="flex items-center gap-2 text-sm text-slate-500"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                      {feat}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Action / Link */}
-              <Link
-                href="/services#marketing"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-colors group/link mt-auto"
-              >
-                Saber Mais
-                <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-          </article>
-        </div>
+                </article>
+              </SpotlightCard>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

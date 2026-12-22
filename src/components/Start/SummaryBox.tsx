@@ -1,5 +1,5 @@
-import React from "react";
-import { Check, Sparkles } from "lucide-react";
+import React from 'react';
+import { Check, Sparkles } from 'lucide-react';
 
 interface SummaryBoxProps {
   selectedOptions: {
@@ -10,13 +10,16 @@ interface SummaryBoxProps {
   siteTypes: Record<string, string>;
   features: Record<string, string>;
   extras: Record<string, string>;
+  title?: string;
 }
 
+/** Lista o que o cliente escolheu no configurador. */
 export const SummaryBox = ({
   selectedOptions,
   siteTypes,
   features,
   extras,
+  title = 'Resumo das suas escolhas',
 }: SummaryBoxProps) => {
   if (
     !selectedOptions.siteType &&
@@ -27,30 +30,50 @@ export const SummaryBox = ({
   }
 
   return (
-    <div className="mt-8 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-lg">
-      <div className="text-emerald-500 font-semibold mb-2">
-        📋 Resumo das suas escolhas:
-      </div>
-      <ul className="text-slate-300 text-sm space-y-1">
+    <div className="rounded-2xl border border-white/10 bg-black/30 p-6">
+      <h3 className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-[#c6ff3d]">
+        {title}
+      </h3>
+      <dl className="space-y-5 text-sm">
         {selectedOptions.siteType && (
-          <li>
-            Tipo:{" "}
-            {siteTypes[selectedOptions.siteType as keyof typeof siteTypes]}
-          </li>
+          <div>
+            <dt className="mb-1 text-white/40">Tipo de projeto</dt>
+            <dd className="text-base font-medium text-white">
+              {siteTypes[selectedOptions.siteType]}
+            </dd>
+          </div>
         )}
-        {selectedOptions.features.map((feature: string) => (
-          <li key={feature} className="flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-500" />
-            {features[feature as keyof typeof features]}
-          </li>
-        ))}
-        {selectedOptions.extras.map((extra: string) => (
-          <li key={extra} className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-blue-400" />
-            {extras[extra as keyof typeof extras]}
-          </li>
-        ))}
-      </ul>
+        {selectedOptions.features.length > 0 && (
+          <div>
+            <dt className="mb-2 text-white/40">Funcionalidades</dt>
+            <dd>
+              <ul className="space-y-1.5">
+                {selectedOptions.features.map((f) => (
+                  <li key={f} className="flex items-center gap-2 text-white/80">
+                    <Check className="h-4 w-4 text-[#c6ff3d]" aria-hidden="true" />
+                    {features[f]}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {selectedOptions.extras.length > 0 && (
+          <div>
+            <dt className="mb-2 text-white/40">Recursos extras</dt>
+            <dd>
+              <ul className="space-y-1.5">
+                {selectedOptions.extras.map((x) => (
+                  <li key={x} className="flex items-center gap-2 text-white/80">
+                    <Sparkles className="h-4 w-4 text-[#7cf5ff]" aria-hidden="true" />
+                    {extras[x]}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+      </dl>
     </div>
   );
 };

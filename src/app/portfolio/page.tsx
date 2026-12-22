@@ -1,62 +1,42 @@
 import { Metadata } from 'next';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { PageShell } from '@/components/Layout/PageShell';
+import { PageHero, Accent } from '@/components/Layout/PageHero';
+import { ui } from '@/components/Layout/ui';
 
+// Página fora do índice do Google até os cases serem publicados.
+// Quando tiver projetos: remova o "robots" abaixo e adicione /portfolio de volta ao sitemap.
 export const metadata: Metadata = {
-  title: 'Portfolio de Projetos | Eleven — Soluções Digitais',
+  title: 'Portfólio de Projetos | Eleven — Soluções Digitais',
   description:
     'Conheça nossos projetos de sucesso em desenvolvimento web. Cases reais de sites que convertem e geram resultados.',
-  keywords: [
-    'portfolio',
-    'projetos web',
-    'cases de sucesso',
-    'sites desenvolvidos',
-    'trabalhos realizados',
-    'exemplos de sites',
-  ],
-  openGraph: {
-    title: 'Portfolio de Projetos | Eleven — Soluções Digitais',
-    description:
-      'Conheça nossos projetos de sucesso em desenvolvimento web. Cases reais de sites que convertem e geram resultados.',
-    url: 'https://elevenweb.dev/portfolio',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Portfolio de Projetos | Eleven — Soluções Digitais',
-    description:
-      'Conheça nossos projetos de sucesso em desenvolvimento web. Cases reais de sites que convertem e geram resultados.',
-  },
+  robots: { index: false, follow: true },
+  alternates: { canonical: '/portfolio' },
 };
 
 export default function PortfolioPage() {
   return (
-    <>
-      <Header />
-      <main className="min-h-screen">
-        <section className="py-16 px-4">
-          <div className="max-w-7xl mx-auto">
-            <h1 className="text-4xl font-bold mb-8">Our Portfolio</h1>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {/* Portfolio items would go here */}
-              <div className="bg-white rounded-lg overflow-hidden shadow-md">
-                <div className="p-6">
-                  <h2 className="text-xl font-semibold mb-2">
-                    E-commerce Platform
-                  </h2>
-                  <p className="text-gray-600 mb-4">
-                    A full-featured online store with advanced product
-                    management.
-                  </p>
-                  <span className="text-sm text-blue-600">View Project →</span>
-                </div>
-              </div>
-              {/* Add more portfolio items as needed */}
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <PageShell>
+      <PageHero
+        eyebrow="Portfólio"
+        title={
+          <>
+            Nossos cases estão <Accent>chegando.</Accent>
+          </>
+        }
+        description="Estamos preparando a vitrine com os projetos que entregamos — sites, sistemas, CRMs e campanhas com resultados reais. Enquanto isso, conheça nossos serviços ou fale com a gente."
+      >
+        <div className="flex flex-wrap gap-3">
+          <Link href="/services" className={ui.btnPrimary}>
+            Ver serviços
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+          <Link href="/contact" className={ui.btnGhost}>
+            Falar com a Eleven
+          </Link>
+        </div>
+      </PageHero>
+    </PageShell>
   );
 }

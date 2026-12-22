@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 96" width="77" height="96" role="img" aria-label="Eleven">
+<title>Eleven</title>
+<defs><linearGradient id="eleven-bar" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3E88EE"/><stop offset="1" stop-color="#2663DF"/></linearGradient></defs>
+<g fill="url(#eleven-bar)"><rect x="0" y="0" width="31" height="96"/><rect x="46" y="0" width="31" height="96"/></g>
+</svg>

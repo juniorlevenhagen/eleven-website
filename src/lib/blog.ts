@@ -43,56 +43,23 @@ const gradientMap: Record<string, string> = {
   Tecnologia: 'from-rose-400 via-pink-500 to-red-500',
 };
 
-const hoverColorsMap: Record<string, string> = {
-  'Desenvolvimento Web':
-    'hover:bg-gradient-to-br hover:from-blue-600 hover:via-indigo-700 hover:to-purple-800',
-  SEO: 'hover:bg-gradient-to-br hover:from-emerald-600 hover:via-teal-700 hover:to-cyan-800',
-  Design:
-    'hover:bg-gradient-to-br hover:from-violet-600 hover:via-purple-700 hover:to-fuchsia-800',
-  Negócios:
-    'hover:bg-gradient-to-br hover:from-orange-500 hover:via-amber-600 hover:to-yellow-600',
-  Tecnologia:
-    'hover:bg-gradient-to-br hover:from-rose-600 hover:via-pink-700 hover:to-red-700',
+/** Cor de destaque de cada categoria (paleta do site). */
+const accentMap: Record<string, string> = {
+  'Desenvolvimento Web': '#c6ff3d',
+  SEO: '#7cf5ff',
+  Design: '#a78bfa',
+  Negócios: '#ffb547',
+  Tecnologia: '#ff7a9c',
 };
 
-const borderColorsMap: Record<string, string> = {
-  'Desenvolvimento Web': 'border-indigo-400',
-  SEO: 'border-emerald-400',
-  Design: 'border-purple-400',
-  Negócios: 'border-amber-400',
-  Tecnologia: 'border-rose-400',
-};
-
-const featuredGradientMap: Record<string, string> = {
-  'Desenvolvimento Web': 'from-blue-500 via-indigo-600 to-purple-700',
-  SEO: 'from-emerald-500 via-teal-600 to-cyan-700',
-  Design: 'from-violet-500 via-purple-600 to-fuchsia-700',
-  Negócios: 'from-orange-400 via-amber-500 to-yellow-500',
-  Tecnologia: 'from-rose-500 via-pink-600 to-red-600',
-};
+export function getAccentForCategory(category: string | null): string {
+  return (category && accentMap[category]) || '#c6ff3d';
+}
 
 export function getGradientForCategory(category: string | null): string {
   return category && gradientMap[category]
     ? gradientMap[category]
     : 'from-slate-200 via-white to-slate-50';
-}
-
-export function getHoverColorForCategory(category: string | null): string {
-  return category && hoverColorsMap[category]
-    ? hoverColorsMap[category]
-    : 'hover:bg-gradient-to-br hover:from-gray-900 hover:via-gray-800 hover:to-black';
-}
-
-export function getBorderColorForCategory(category: string | null): string {
-  return category && borderColorsMap[category]
-    ? borderColorsMap[category]
-    : 'border-gray-800';
-}
-
-export function getFeaturedGradient(category: string | null): string {
-  return category && featuredGradientMap[category]
-    ? featuredGradientMap[category]
-    : 'from-blue-500 via-indigo-600 to-purple-700';
 }
 
 function getField(fields: Record<string, unknown>, ...keys: string[]): unknown {

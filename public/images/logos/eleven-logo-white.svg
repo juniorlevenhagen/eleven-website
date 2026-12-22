@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="420" height="96" role="img" aria-label="Eleven">
+<title>Eleven</title>
+<defs><linearGradient id="eleven-bar" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3E88EE"/><stop offset="1" stop-color="#2663DF"/></linearGradient></defs>
+<g fill="url(#eleven-bar)"><rect x="0" y="0" width="31" height="96"/><rect x="46" y="0" width="31" height="96"/></g>
+<path fill="#FFFFFF" d="M104 25 L150 25 L150 35 L115 35 L115 44.25 L150 44.25 L150 53.75 L115 53.75 L115 63 L150 63 L150 73 L104 73 Z M156 25 L167 25 L167 63 L203 63 L203 73 L156 73 Z M210 25 L256 25 L256 35 L221 35 L221 44.25 L256 44.25 L256 53.75 L221 53.75 L221 63 L256 63 L256 73 L210 73 Z M263 25 L274 25 L287.5 58 L301 25 L312 25 L293.5 73 L281.5 73 Z M320 25 L366 25 L366 35 L331 35 L331 44.25 L366 44.25 L366 53.75 L331 53.75 L331 63 L366 63 L366 73 L320 73 Z M373 25 L384 25 L409 55 L409 25 L420 25 L420 73 L409 73 L384 43 L384 73 L373 73 Z"/>
+</svg>

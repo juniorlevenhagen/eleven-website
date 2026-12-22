@@ -1,11 +1,9 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Calendar, Clock, User, ArrowRight } from 'lucide-react';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { WhatsAppButton } from '@/components/WhatsAppButton';
-import { formatBlogDate, getBlogPostBySlug } from '@/lib/blog';
+import { Calendar, Clock, User, ArrowLeft } from 'lucide-react';
+import { PageShell } from '@/components/Layout/PageShell';
+import { formatBlogDate, getAccentForCategory, getBlogPostBySlug } from '@/lib/blog';
 import { parseMarkdown } from '@/lib/utils';
 
 type PageParams = {
@@ -25,11 +23,12 @@ export async function generateMetadata({
   }
 
   const ogImage =
-    post.coverImage || 'https://eleven-website.com/default-og-image.jpg';
+    post.coverImage || 'https://elevenweb.dev/images/logos/og-image.png';
 
   return {
     title: `${post.title} | Blog Eleven`,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -60,186 +59,178 @@ export default async function BlogPostPage({ params }: PageParams) {
 
   const publishedLabel = formatBlogDate(post.publishedAt);
 
+  const accent = getAccentForCategory(post.category);
+  const hasImage = (text?: string) => !!text && /!\[.*?\]\(.*?\)/.test(text);
+
+  // O conteúdo vem do Airtable como texto simples: "---" vira divisor e
+  // linhas curtas como "1. Título" viram subtítulos.
+  const renderParagraph = (paragraph: string, key: string) => {
+    const text = paragraph.trim();
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(text)) {
+      return <hr key={key} className="border-white/10" />;
+    }
+    if (/^\d+\.\s/.test(text) && text.length <= 90 && !/[.!?]$/.test(text)) {
+      return (
+        <h3 key={key} className="pt-4 text-2xl font-semibold tracking-[-0.02em] text-white">
+          {parseMarkdown(text)}
+        </h3>
+      );
+    }
+    return hasImage(text) ? (
+      <div key={key}>{parseMarkdown(text)}</div>
+    ) : (
+      <p key={key}>{parseMarkdown(text)}</p>
+    );
+  };
+
+  // Insights às vezes chegam num bloco só ("1. ... 2. ... 3. ...")
+  const takeaways = post.keyTakeaways
+    .flatMap((item) => item.split(/\s+(?=\d+\.\s)/))
+    .map((item) => item.replace(/^\d+\.\s*/, '').trim())
+    .filter(Boolean);
+
   return (
-    <>
-      <Header />
-      <main
-        id="main-content"
-        className="min-h-screen bg-gradient-to-b from-white via-white to-gray-100 pt-16"
-      >
-        <article>
-          <section className="relative overflow-hidden border-b border-black/5">
-            <div className="absolute inset-0 pointer-events-none">
-              <div className="absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gradient-to-r from-gray-200 via-white to-gray-200 blur-3xl" />
+    <PageShell>
+      <article>
+        <header className="bg-noise relative overflow-hidden px-5 pb-14 pt-36 sm:px-8 sm:pt-44">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_20%,transparent_75%)]" />
+            <div
+              className="animate-orb absolute -left-40 -top-40 h-[30rem] w-[30rem] rounded-full opacity-[0.12] blur-[120px]"
+              style={{ background: accent }}
+            />
+          </div>
+          <div className="relative mx-auto max-w-4xl">
+            <Link
+              href="/blog"
+              className="animate-rise mb-10 inline-flex items-center gap-2 text-sm text-white/50 transition-colors hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Voltar para o blog
+            </Link>
+            <div className="animate-rise mb-6 flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.15em]">
+              <span className="rounded-full px-3 py-1.5 text-black" style={{ background: accent }}>
+                {post.category}
+              </span>
             </div>
-
-            <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 pb-12 pt-20 text-center">
-              <div className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.35em] text-gray-500">
-                <span className="rounded-full border border-black/10 px-4 py-1">
-                  {post.category}
-                </span>
-                {post.readTime && (
-                  <span className="rounded-full border border-black/10 px-4 py-1">
-                    {post.readTime}
-                  </span>
-                )}
-              </div>
-
-              <h1 className="text-3xl font-bold text-gray-900 sm:text-5xl">
-                {post.title}
-              </h1>
-
-              <p className="mt-6 max-w-2xl text-base text-gray-600 sm:text-lg">
-                {post.excerpt}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs uppercase tracking-[0.3em] text-gray-500">
+            <h1
+              className="animate-rise text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]"
+              style={{ animationDelay: '80ms' }}
+            >
+              {post.title}
+            </h1>
+            <p
+              className="animate-rise mt-8 max-w-2xl text-lg leading-relaxed text-white/55 sm:text-xl"
+              style={{ animationDelay: '160ms' }}
+            >
+              {post.excerpt}
+            </p>
+            <div
+              className="animate-rise mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-sm text-white/45"
+              style={{ animationDelay: '240ms' }}
+            >
+              <span className="flex items-center gap-2">
+                <User className="h-4 w-4" aria-hidden="true" />
+                {post.author}
+              </span>
+              {publishedLabel && (
                 <span className="flex items-center gap-2">
-                  <User className="h-4 w-4" />
-                  {post.author}
+                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                  {publishedLabel}
                 </span>
-                {publishedLabel && (
-                  <span className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4" />
-                    {publishedLabel}
-                  </span>
-                )}
-                {post.readTime && (
-                  <span className="flex items-center gap-2">
-                    <Clock className="h-4 w-4" />
-                    {post.readTime}
-                  </span>
-                )}
-              </div>
+              )}
+              {post.readTime && (
+                <span className="flex items-center gap-2">
+                  <Clock className="h-4 w-4" aria-hidden="true" />
+                  {post.readTime}
+                </span>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {post.coverImage && (
+          <div className="px-5 pb-6 sm:px-8">
+            <div className="mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10">
+              {/* eslint-disable-next-line @next/next/no-img-element -- imagem vem do Airtable (domínio externo variável) */}
+              <img
+                src={post.coverImage}
+                alt={post.title}
+                className="h-auto max-h-[520px] w-full object-cover"
+              />
+            </div>
+          </div>
+        )}
+
+        <section className="px-5 py-16 sm:px-8 sm:py-24">
+          <div
+            className={`mx-auto flex flex-col gap-14 lg:flex-row ${
+              takeaways.length > 0 ? 'max-w-5xl' : 'max-w-3xl'
+            }`}
+          >
+            <div className="min-w-0 flex-1 space-y-10 text-lg leading-[1.85] text-white/70 [&_img]:rounded-2xl [&_strong]:text-white">
+              {post.content.length > 0 && (
+                <div className="space-y-6">
+                  {post.content.map((paragraph, index) =>
+                    renderParagraph(paragraph, `content-${index}`),
+                  )}
+                </div>
+              )}
+
+              {post.sections.length > 0 && (
+                <div className="space-y-12">
+                  {post.sections.map((section, index) => (
+                    <div key={`section-${index}`} className="space-y-4">
+                      {section.heading && (
+                        <h2 className="text-3xl font-semibold leading-tight tracking-[-0.03em] text-white">
+                          {section.heading}
+                        </h2>
+                      )}
+                      {section.body && renderParagraph(section.body, `section-body-${index}`)}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {post.highlightedQuote?.text && (
+                <blockquote className="border-l-2 py-2 pl-8" style={{ borderColor: accent }}>
+                  <p className="font-display text-3xl italic leading-snug text-white">
+                    “{post.highlightedQuote.text}”
+                  </p>
+                  {post.highlightedQuote.author && (
+                    <footer className="mt-4 text-sm uppercase tracking-[0.2em] text-white/45">
+                      {post.highlightedQuote.author}
+                    </footer>
+                  )}
+                </blockquote>
+              )}
             </div>
 
-            {/* 📸 Seção da Imagem de Destaque */}
-            {post.coverImage && (
-              <div className="relative mx-auto max-w-4xl px-4 pb-16">
-                <div className="overflow-hidden rounded-[24px] shadow-2xl border border-gray-200">
-                  <img
-                    src={post.coverImage}
-                    alt={post.title}
-                    className="w-full h-auto max-h-[480px] object-cover transition-transform duration-500 hover:scale-[1.02]"
-                  />
-                </div>
-              </div>
-            )}
-          </section>
-
-          <section className="px-4 py-20">
-            <div className="mx-auto flex max-w-5xl flex-col gap-14 lg:flex-row">
-              <div className="flex-1 space-y-10 text-lg leading-relaxed text-black/80">
-                {post.content.length > 0 && (
-                  <div className="space-y-6">
-                    {post.content.map((paragraph, index) => {
-                      const hasImage = /!\[.*?\]\(.*?\)/.test(paragraph);
-
-                      if (hasImage) {
-                        return (
-                          <div
-                            key={`content-${index}`}
-                            className="text-gray-700"
-                          >
-                            {parseMarkdown(paragraph)}
-                          </div>
-                        );
-                      }
-
-                      return (
-                        <p key={`paragraph-${index}`} className="text-gray-700">
-                          {parseMarkdown(paragraph)}
-                        </p>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {post.sections.length > 0 && (
-                  <div className="space-y-12">
-                    {post.sections.map((section, index) => {
-                      const hasImage = section.body
-                        ? /!\[.*?\]\(.*?\)/.test(section.body)
-                        : false;
-
-                      return (
-                        <div key={`section-${index}`} className="space-y-4">
-                          {section.heading && (
-                            <h2 className="text-2xl font-bold text-gray-900">
-                              {section.heading}
-                            </h2>
-                          )}
-                          {section.body &&
-                            (hasImage ? (
-                              <div className="text-gray-700">
-                                {parseMarkdown(section.body)}
-                              </div>
-                            ) : (
-                              <p className="text-gray-700">
-                                {parseMarkdown(section.body)}
-                              </p>
-                            ))}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {post.highlightedQuote?.text && (
-                  <blockquote className="rounded-[24px] border-2 border-blue-600 bg-white p-8 text-center text-xl font-medium text-gray-900 shadow-[0_25px_60px_-40px_rgba(0,0,0,0.45)]">
-                    <p className="mb-4">“{post.highlightedQuote.text}”</p>
-                    {post.highlightedQuote.author && (
-                      <footer className="text-sm uppercase tracking-[0.3em] text-gray-500">
-                        {post.highlightedQuote.author}
-                      </footer>
-                    )}
-                  </blockquote>
-                )}
-              </div>
-
-              <aside className="w-full max-w-md self-start rounded-[28px] border-2 border-gray-200 bg-white p-8 shadow-[0_20px_70px_-40px_rgba(0,0,0,0.45)]">
-                <div className="space-y-8">
-                  <div className="space-y-4">
-                    <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-gray-500">
-                      Principais insights
-                    </h3>
-                    {post.keyTakeaways.length > 0 ? (
-                      <ul className="space-y-3 text-sm text-gray-700">
-                        {post.keyTakeaways.map((item, index) => (
-                          <li key={`takeaway-${index}`} className="flex gap-3">
-                            <span className="mt-1 inline-block h-2 w-2 rounded-full bg-blue-600" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="text-sm text-gray-500">
-                        Preencha o campo Key Takeaways no Airtable para destacar
-                        os aprendizados deste artigo.
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="space-y-4 border-t border-dashed border-gray-200 pt-6">
-                    <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-gray-500">
-                      Continue a leitura
-                    </h3>
-                    <Link
-                      href="/blog"
-                      className="group inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.3em] text-gray-900 transition hover:text-blue-600"
-                    >
-                      Voltar para o blog
-                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                    </Link>
-                  </div>
-                </div>
+            {takeaways.length > 0 && (
+              <aside className="w-full self-start rounded-3xl border border-white/[0.08] bg-white/[0.025] p-8 lg:sticky lg:top-28 lg:max-w-sm">
+                <h2
+                  className="mb-6 text-xs font-medium uppercase tracking-[0.2em]"
+                  style={{ color: accent }}
+                >
+                  Principais insights
+                </h2>
+                <ol className="space-y-4 text-[15px] leading-relaxed text-white/70">
+                  {takeaways.map((item, index) => (
+                    <li key={`takeaway-${index}`} className="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 h-[2px] w-3 flex-shrink-0"
+                        style={{ background: accent }}
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ol>
               </aside>
-            </div>
-          </section>
-        </article>
-      </main>
-      <Footer />
-      <WhatsAppButton />
-    </>
+            )}
+          </div>
+        </section>
+      </article>
+    </PageShell>
   );
 }

@@ -1,276 +1,230 @@
-"use client";
+'use client';
 
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { Mail, MapPin } from "lucide-react";
-import { useState } from "react";
+import { useState } from 'react';
+import Link from 'next/link';
+import { Mail, MapPin, MessageCircle, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { PageShell } from '@/components/Layout/PageShell';
+import { PageHero, Accent } from '@/components/Layout/PageHero';
+import { SpotlightCard } from '@/components/Effects/SpotlightCard';
+import { ui } from '@/components/Layout/ui';
+import { CONTACT, whatsappLink } from '@/constants/contact';
+
+const CHANNELS = [
+  {
+    icon: MessageCircle,
+    title: 'WhatsApp',
+    value: CONTACT.PHONE_DISPLAY,
+    href: whatsappLink(),
+    external: true,
+    accent: '#25d366',
+  },
+  {
+    icon: Mail,
+    title: 'E-mail',
+    value: CONTACT.EMAIL,
+    href: `mailto:${CONTACT.EMAIL}`,
+    external: false,
+    accent: '#c6ff3d',
+  },
+  {
+    icon: MapPin,
+    title: 'Endereço',
+    value: `${CONTACT.CITY} — atendemos todo o Brasil`,
+    href: null,
+    external: false,
+    accent: '#7cf5ff',
+  },
+];
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<
-    "idle" | "success" | "error"
-  >("idle");
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setSubmitStatus("idle");
+    setSubmitStatus('idle');
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
-      console.log("Resposta do Airtable:", data);
-
       if (!response.ok) {
-        throw new Error("Erro ao enviar mensagem");
+        throw new Error('Erro ao enviar mensagem');
       }
 
-      setSubmitStatus("success");
-      setFormData({ name: "", email: "", message: "" });
+      setSubmitStatus('success');
+      setFormData({ name: '', email: '', message: '' });
     } catch (error) {
-      console.error("Erro:", error);
-      setSubmitStatus("error");
+      console.error('Erro:', error);
+      setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <>
-      <Header />
-      <main id="main-content" className="min-h-screen bg-slate-100" role="main">
-        <div className="max-w-7xl mx-auto px-4 py-16">
-          <header className="text-center mb-8 md:mb-16">
-            <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-4 mt-8 md:mt-16">
-              Entre em Contato
-            </h1>
-            <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto px-4">
-              Estamos prontos para ajudar você a transformar sua presença
-              digital
-            </p>
-          </header>
+    <PageShell hideFooterCta>
+      <PageHero
+        eyebrow="Contato"
+        title={
+          <>
+            Vamos <Accent>conversar?</Accent>
+          </>
+        }
+        description="Estamos prontos para ajudar você a transformar sua presença digital. Respondemos rápido."
+      />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 px-4">
-            <section
-              className="bg-white p-6 md:p-10 rounded-xl border border-gray-200"
-              aria-labelledby="contact-form-heading"
+      <section className="px-5 pb-24 sm:px-8 sm:pb-32">
+        <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-[1.4fr_1fr]">
+          <section
+            className={`${ui.card} reveal p-7 sm:p-10`}
+            aria-labelledby="contact-form-heading"
+          >
+            <h2
+              id="contact-form-heading"
+              className="mb-8 text-2xl font-semibold tracking-[-0.03em]"
             >
-              <h2
-                id="contact-form-heading"
-                className="text-xl md:text-2xl font-bold text-gray-900 mb-6"
-              >
-                Fale Conosco
-              </h2>
-              <form
-                onSubmit={handleSubmit}
-                className="space-y-4 md:space-y-6"
-                noValidate
-              >
+              Fale conosco
+            </h2>
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Nome{' '}
-                    <span className="text-red-500" aria-label="obrigatório">
-                      *
-                    </span>
+                  <label htmlFor="name" className={ui.label}>
+                    Nome <span className="text-[#c6ff3d]" aria-hidden="true">*</span>
                   </label>
                   <input
                     type="text"
                     id="name"
                     name="name"
                     required
-                    aria-required="true"
-                    className="w-full px-4 py-2 rounded-lg border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors focus:outline-none"
+                    autoComplete="name"
+                    className={ui.input}
                     placeholder="Seu nome completo"
                     value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    aria-describedby="name-error"
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
-                  <div
-                    id="name-error"
-                    className="sr-only"
-                    role="alert"
-                    aria-live="polite"
-                  ></div>
                 </div>
                 <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Email{' '}
-                    <span className="text-red-500" aria-label="obrigatório">
-                      *
-                    </span>
+                  <label htmlFor="email" className={ui.label}>
+                    E-mail <span className="text-[#c6ff3d]" aria-hidden="true">*</span>
                   </label>
                   <input
                     type="email"
                     id="email"
                     name="email"
                     required
-                    aria-required="true"
-                    className="w-full px-4 py-2 rounded-lg border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors focus:outline-none"
+                    autoComplete="email"
+                    className={ui.input}
                     placeholder="seu@email.com"
                     value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    aria-describedby="email-error"
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   />
-                  <div
-                    id="email-error"
-                    className="sr-only"
-                    role="alert"
-                    aria-live="polite"
-                  ></div>
-                </div>
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Mensagem{' '}
-                    <span className="text-red-500" aria-label="obrigatório">
-                      *
-                    </span>
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    aria-required="true"
-                    rows={4}
-                    className="w-full px-4 py-2 rounded-lg border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors focus:outline-none"
-                    placeholder="Como podemos ajudar?"
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    aria-describedby="message-error"
-                  ></textarea>
-                  <div
-                    id="message-error"
-                    className="sr-only"
-                    role="alert"
-                    aria-live="polite"
-                  ></div>
-                </div>
-
-                {submitStatus === 'success' && (
-                  <div
-                    className="p-4 bg-green-50 border border-green-200 rounded-lg text-green-600"
-                    role="alert"
-                    aria-live="polite"
-                  >
-                    <strong>Sucesso!</strong> Obrigado! Sua mensagem foi enviada
-                    com sucesso.
-                  </div>
-                )}
-
-                {submitStatus === 'error' && (
-                  <div
-                    className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-600"
-                    role="alert"
-                    aria-live="polite"
-                  >
-                    <strong>Erro!</strong> Ops! Algo deu errado. Por favor,
-                    tente novamente.
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-                  aria-describedby={
-                    isSubmitting ? 'submitting-status' : undefined
-                  }
-                >
-                  {isSubmitting ? 'Enviando...' : 'Enviar Mensagem'}
-                </button>
-                {isSubmitting && (
-                  <div
-                    id="submitting-status"
-                    className="sr-only"
-                    aria-live="polite"
-                  >
-                    Enviando sua mensagem, por favor aguarde...
-                  </div>
-                )}
-              </form>
-            </section>
-
-            <section
-              className="bg-white p-6 md:p-10 rounded-xl border border-gray-200"
-              aria-labelledby="contact-info-heading"
-            >
-              <h2
-                id="contact-info-heading"
-                className="text-xl md:text-2xl font-bold text-gray-900 mb-6"
-              >
-                Informações de Contato
-              </h2>
-              <div className="space-y-6 md:space-y-8">
-                <div className="flex items-start">
-                  <div
-                    className="min-w-[50px] w-[50px] h-[50px] md:min-w-[60px] md:w-[60px] md:h-[60px] bg-gradient-to-br from-blue-600 to-blue-500 rounded-xl mr-4 flex items-center justify-center text-white"
-                    aria-hidden="true"
-                  >
-                    <Mail className="w-6 h-6 md:w-8 md:h-8" />
-                  </div>
-                  <div>
-                    <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-1 md:mb-2">
-                      Email
-                    </h3>
-                    <p className="text-sm md:text-base text-gray-600 break-words">
-                      <a
-                        href="mailto:contato.elevenweb@gmail.com"
-                        className="hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md px-1 py-1"
-                      >
-                        Enviar E-mail
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div
-                    className="min-w-[50px] w-[50px] h-[50px] md:min-w-[60px] md:w-[60px] md:h-[60px] bg-gradient-to-br from-blue-600 to-blue-500 rounded-xl mr-4 flex items-center justify-center text-white"
-                    aria-hidden="true"
-                  >
-                    <MapPin className="w-6 h-6 md:w-8 md:h-8" />
-                  </div>
-                  <div>
-                    <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-1 md:mb-2">
-                      Endereço
-                    </h3>
-                    <p className="text-sm md:text-base text-gray-600">
-                      Belo Horizonte, MG
-                    </p>
-                  </div>
                 </div>
               </div>
-            </section>
-          </div>
+              <div>
+                <label htmlFor="message" className={ui.label}>
+                  Mensagem <span className="text-[#c6ff3d]" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={6}
+                  className={`${ui.input} resize-none`}
+                  placeholder="Conte um pouco sobre o seu projeto"
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                />
+              </div>
+
+              <div aria-live="polite">
+                {submitStatus === 'success' && (
+                  <p className="flex items-center gap-3 rounded-2xl border border-[#c6ff3d]/30 bg-[#c6ff3d]/10 p-4 text-[#c6ff3d]">
+                    <CheckCircle2 className="h-5 w-5 flex-shrink-0" />
+                    Obrigado! Sua mensagem foi enviada com sucesso.
+                  </p>
+                )}
+                {submitStatus === 'error' && (
+                  <p className="flex items-center gap-3 rounded-2xl border border-red-400/30 bg-red-400/10 p-4 text-red-300">
+                    <AlertCircle className="h-5 w-5 flex-shrink-0" />
+                    Ops! Algo deu errado. Por favor, tente novamente.
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
+                className={`${ui.btnPrimary} w-full sm:w-auto`}
+              >
+                {isSubmitting ? 'Enviando...' : 'Enviar mensagem'}
+                {!isSubmitting && (
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                )}
+              </button>
+            </form>
+          </section>
+
+          <aside className="flex flex-col gap-4" aria-label="Informações de contato">
+            {CHANNELS.map((c) => {
+              const inner = (
+                <div className="flex items-center gap-5 p-6">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl transition-transform duration-500 group-hover/spot:rotate-[-8deg]"
+                    style={{ background: `${c.accent}1a`, color: c.accent }}
+                  >
+                    <c.icon className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-white/40">
+                      {c.title}
+                    </h3>
+                    <p className="mt-1 break-words text-white/85">{c.value}</p>
+                  </div>
+                </div>
+              );
+              return (
+                <div key={c.title} className="reveal">
+                  <SpotlightCard glow={`${c.accent}22`}>
+                    {c.href ? (
+                      <a
+                        href={c.href}
+                        {...(c.external
+                          ? { target: '_blank', rel: 'noopener noreferrer' }
+                          : {})}
+                        className="block"
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      inner
+                    )}
+                  </SpotlightCard>
+                </div>
+              );
+            })}
+            <div className="reveal mt-auto rounded-3xl bg-[#c6ff3d] p-7 text-black">
+              <h3 className="mb-2 text-xl font-semibold tracking-[-0.02em]">
+                Já sabe o que precisa?
+              </h3>
+              <p className="mb-6 text-black/70">
+                Monte seu projeto em 3 passos e receba um orçamento personalizado.
+              </p>
+              <Link href="/start" className={ui.btnDark}>
+                Configurar projeto
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </aside>
         </div>
-      </main>
-      <Footer />
-    </>
+      </section>
+    </PageShell>
   );
 }

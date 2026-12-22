@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { SITE_URL, OG_IMAGE } from "@/constants/site";
+import { CONTACT } from "@/constants/contact";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { About } from "@/components/About";
@@ -57,7 +58,8 @@ export default function Home() {
     image: `${SITE_URL}${OG_IMAGE}`,
     "@id": SITE_URL,
     url: SITE_URL,
-    telephone: "+55-31-99836-3024", // Lembrar de manter igual à ficha do Google
+    telephone: CONTACT.PHONE_E164, // Lembrar de manter igual à ficha do Google
+    sameAs: [CONTACT.INSTAGRAM_URL],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Belo Horizonte", // Sua cidade base cadastrada no mapa

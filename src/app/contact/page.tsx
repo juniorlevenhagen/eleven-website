@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Mail, MapPin, MessageCircle, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Instagram, Mail, MapPin, MessageCircle, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PageShell } from '@/components/Layout/PageShell';
 import { PageHero, Accent } from '@/components/Layout/PageHero';
 import { SpotlightCard } from '@/components/Effects/SpotlightCard';
@@ -25,6 +25,14 @@ const CHANNELS = [
     href: `mailto:${CONTACT.EMAIL}`,
     external: false,
     accent: '#c6ff3d',
+  },
+  {
+    icon: Instagram,
+    title: 'Instagram',
+    value: CONTACT.INSTAGRAM_HANDLE,
+    href: CONTACT.INSTAGRAM_URL,
+    external: true,
+    accent: '#ff7a9c',
   },
   {
     icon: MapPin,

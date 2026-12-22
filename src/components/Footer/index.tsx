@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Instagram } from 'lucide-react';
 import { ASSETS } from '@/constants/paths';
 import { CONTACT, whatsappLink } from '@/constants/contact';
 
@@ -105,6 +105,16 @@ export const Footer = ({ hideCta = false }: { hideCta?: boolean }) => {
                 className="text-white/65 transition-colors hover:text-[#c6ff3d]"
               >
                 WhatsApp {CONTACT.PHONE_DISPLAY}
+              </a>
+              <a
+                href={CONTACT.INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-white/65 transition-colors hover:text-[#c6ff3d]"
+              >
+                <Instagram className="h-4 w-4" aria-hidden="true" />
+                Instagram {CONTACT.INSTAGRAM_HANDLE}
+                <span className="sr-only">(abre em nova aba)</span>
               </a>
             </div>
           </div>

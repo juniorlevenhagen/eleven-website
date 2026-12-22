@@ -26,7 +26,7 @@ AIRTABLE_BLOG=...        # tabela dos posts
 | `src/components/Layout/` | `PageShell` (estrutura padrão de toda página), `PageHero` (cabeçalho das páginas internas) e `ui.ts` (classes de botão, card e input) |
 | `src/components/Effects/` | Efeitos visuais: spotlight nos cards, contador animado, marquee, barra de progresso |
 | `src/constants/contact.ts` | E-mail, WhatsApp e cidade — altere aqui e o site inteiro atualiza |
-| `src/constants/site.ts` | Endereço público do site (SEO, sitemap, robots, imagens de compartilhamento) — detectado automaticamente na Vercel |
+| `src/constants/site.ts` | Endereço público do site (SEO, sitemap, robots, imagens de compartilhamento) |
 | `src/constants/paths.ts` | Caminhos do logo |
 | `public/images/logos/` | Logo oficial em SVG (`eleven-logo-white.svg`, `eleven-logo-dark.svg`, `eleven-symbol.svg`) |
 
@@ -39,9 +39,9 @@ AIRTABLE_BLOG=...        # tabela dos posts
 
 ## Domínio
 
-O site não tem endereço fixo no código. Na Vercel, ele usa o domínio de produção do projeto
-(`VERCEL_PROJECT_PRODUCTION_URL`). Ao adicionar um domínio próprio em Settings → Domains,
-o próximo deploy já passa a usá-lo. Para forçar um endereço, defina `NEXT_PUBLIC_SITE_URL`.
+O endereço público fica em `src/constants/site.ts` (`PRODUCTION_URL`, hoje o endereço `.vercel.app`).
+Ao renovar um domínio próprio, adicione-o em Vercel → Settings → Domains e troque `PRODUCTION_URL`
+(ou defina `NEXT_PUBLIC_SITE_URL` nas variáveis de ambiente da Vercel).
 
 ## Painel do blog
 

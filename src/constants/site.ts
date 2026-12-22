@@ -1,18 +1,19 @@
 /**
- * Endereço público do site, usado em SEO, sitemap e imagens de compartilhamento.
+ * Endereço público do site, usado em SEO, sitemap, robots e imagens de compartilhamento.
  *
- * Ordem de prioridade:
- * 1. NEXT_PUBLIC_SITE_URL — defina na Vercel para forçar um endereço (ex.: https://elevenweb.dev)
- * 2. VERCEL_PROJECT_PRODUCTION_URL — preenchido automaticamente pela Vercel com o
- *    domínio de produção (o .vercel.app hoje; o domínio próprio quando for adicionado)
- * 3. localhost, em desenvolvimento
+ * Ao renovar/adicionar um domínio próprio, troque PRODUCTION_URL abaixo
+ * (ou defina NEXT_PUBLIC_SITE_URL nas variáveis de ambiente da Vercel).
  */
-const fromEnv =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:3000');
+const PRODUCTION_URL = 'https://eleven-website-juniorlevenhagen-gmailcoms-projects.vercel.app';
 
-export const SITE_URL = fromEnv.replace(/\/+$/, '');
+const resolveSiteUrl = () => {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  return process.env.NODE_ENV === 'production' ? PRODUCTION_URL : 'http://localhost:3000';
+};
+
+export const SITE_URL = resolveSiteUrl().replace(/\/+$/, '');
 
 export const OG_IMAGE = '/images/logos/og-image.png';

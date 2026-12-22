@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Nossos Serviços | Eleven — CRM, Sites, Apps e Marketing Digital',
     description:
       'Desenvolvemos ecossistemas digitais de alta performance: criação de sites profissionais, aplicativos web/mobile (SaaS), automação de CRM e marketing de crescimento.',
-    url: 'https://elevenweb.dev/services',
+    url: '/services',
     type: 'website',
   },
   twitter: {

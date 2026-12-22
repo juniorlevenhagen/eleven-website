@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Instrument_Serif } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
+import { SITE_URL } from '@/constants/site';
 import './globals.css';
 
 const geist = Geist({
@@ -17,7 +18,7 @@ const serif = Instrument_Serif({
 
 export const metadata: Metadata = {
   // 1. Resolve o aviso do Next.js Build definitivamente
-  metadataBase: new URL('https://elevenweb.dev'),
+  metadataBase: new URL(SITE_URL),
 
   title: 'Eleven - Soluções Digitais',
   description:
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    url: 'https://elevenweb.dev',
+    url: '/',
     siteName: 'Eleven - Soluções Digitais',
     title: 'Eleven — Soluções Digitais',
     description:

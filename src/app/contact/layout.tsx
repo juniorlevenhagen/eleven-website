@@ -16,11 +16,11 @@ export const metadata: Metadata = {
     title: 'Solicitar Orçamento | Eleven — Soluções Digitais',
     description:
       'Fale com a Eleven — Soluções Digitais. Solicite o orçamento para o seu site profissional, landing page ou ecossistema digital.',
-    url: 'https://elevenweb.dev/contact',
+    url: '/contact',
     type: 'website',
     images: [
       {
-        url: 'https://elevenweb.dev/images/logos/og-image.png', // Crie e coloque essa imagem na sua pasta public
+        url: '/images/logos/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Eleven — Soluções Digitais - Solicitar Orçamento',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Solicitar Orçamento | Eleven — Soluções Digitais',
     description:
       'Solicite o orçamento para o seu site profissional ou ecossistema digital com a Eleven — Soluções Digitais.',
-    images: ['https://elevenweb.dev/images/logos/og-image.png'],
+    images: ['/images/logos/og-image.png'],
   },
 };
 

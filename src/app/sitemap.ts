@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
 import { getBlogPosts } from '@/lib/blog';
+import { SITE_URL } from '@/constants/site';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://elevenweb.dev';
+  const baseUrl = SITE_URL;
   const currentDate = new Date(); 
 
   const staticRoutes = [

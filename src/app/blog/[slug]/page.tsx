@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Calendar, Clock, User, ArrowLeft } from 'lucide-react';
 import { PageShell } from '@/components/Layout/PageShell';
+import { OG_IMAGE } from '@/constants/site';
 import { formatBlogDate, getAccentForCategory, getBlogPostBySlug } from '@/lib/blog';
 import { parseMarkdown } from '@/lib/utils';
 
@@ -23,7 +24,7 @@ export async function generateMetadata({
   }
 
   const ogImage =
-    post.coverImage || 'https://elevenweb.dev/images/logos/og-image.png';
+    post.coverImage || OG_IMAGE;
 
   return {
     title: `${post.title} | Blog Eleven`,

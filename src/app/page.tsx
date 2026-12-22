@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { SITE_URL, OG_IMAGE } from "@/constants/site";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { About } from "@/components/About";
@@ -25,11 +26,11 @@ export const metadata: Metadata = {
       "Criação de Sites e Ecossistemas Digitais | Eleven — Soluções Digitais",
     description:
       "Desenvolvemos sites profissionais de alta performance, landing pages e ecossistemas digitais integrados para escalar o faturamento da sua empresa.",
-    url: "https://elevenweb.dev",
+    url: "/",
     type: "website",
     images: [
       {
-        url: "https://elevenweb.dev/images/logos/og-image.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Eleven — Soluções Digitais - Criação de Sites Profissionais",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
       "Criação de Sites e Ecossistemas Digitais | Eleven — Soluções Digitais",
     description:
       "Desenvolvemos sites profissionais de alta performance, landing pages e ecossistemas digitais integrados para escalar o faturamento da sua empresa.",
-    images: ["https://elevenweb.dev/images/logos/og-image.png"],
+    images: [OG_IMAGE],
   },
 };
 
@@ -53,9 +54,9 @@ export default function Home() {
     "@type": "ProfessionalService",
     name: "Eleven",
     legalName: "Eleven — Soluções Digitais",
-    image: "https://elevenweb.dev/images/logos/og-image.png",
-    "@id": "https://elevenweb.dev",
-    url: "https://elevenweb.dev",
+    image: `${SITE_URL}${OG_IMAGE}`,
+    "@id": SITE_URL,
+    url: SITE_URL,
     telephone: "+55-31-99836-3024", // Lembrar de manter igual à ficha do Google
     address: {
       "@type": "PostalAddress",
